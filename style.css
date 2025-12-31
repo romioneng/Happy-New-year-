@@ -1,0 +1,134 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#fireworksCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#countdown-container {
+    position: absolute;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#count-number {
+    font-size: 15rem;
+    font-weight: 900;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: linear-gradient(to bottom, #fff, #aaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+}
+
+#count-number.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#greeting-container,
+#love-container {
+    position: absolute;
+    z-index: 10;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 2s ease-in-out;
+    transform: scale(0.9);
+}
+
+#greeting-container.visible,
+#love-container.visible {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.glow-text {
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #fff,
+        0 0 40px #ff00de,
+        0 0 80px #ff00de,
+        0 0 120px #ff00de;
+    animation: pulse-glow 2s infinite alternate;
+}
+
+.year {
+    font-size: 8rem;
+    background: linear-gradient(45deg, #ffd700, #ffaa00, #ffecb3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    /* Gradient text handles color */
+    filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.6));
+    display: block;
+    margin-top: 20px;
+}
+
+@keyframes pulse-glow {
+    from {
+        text-shadow:
+            0 0 10px #fff,
+            0 0 20px #fff,
+            0 0 30px #e60073,
+            0 0 40px #e60073;
+    }
+
+    to {
+        text-shadow:
+            0 0 20px #fff,
+            0 0 30px #ff4da6,
+            0 0 40px #ff4da6,
+            0 0 50px #ff4da6,
+            0 0 60px #ff4da6;
+    }
+}
+
+@media (max-width: 768px) {
+    #count-number {
+        font-size: 8rem;
+    }
+
+    .glow-text {
+        font-size: 3rem;
+    }
+
+    .year {
+        font-size: 5rem;
+    }
+}
